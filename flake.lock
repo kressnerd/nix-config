@@ -516,11 +516,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1794734891,
-        "narHash": "sha256-A2ohs55TrZrDoOxx5nnsq1nIuhrmLab44Bn+s3cHdCw=",
+        "lastModified": 1796827972,
+        "narHash": "sha256-4VGVj+Kctk5bWIaIQLMQEs1ZQYDFPruQUGWyirY+T/Q=",
         "owner": "buster",
         "repo": "givn",
-        "rev": "a986b205b4eb953088a75056886a2188bcc9a128",
+        "rev": "03941bf1c285b0225eedb9f2f2bae651ea5c133e",
         "type": "github"
       },
       "original": {
