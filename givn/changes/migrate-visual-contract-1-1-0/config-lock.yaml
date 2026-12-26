@@ -1,0 +1,11 @@
+version: 1
+addons:
+  arc42: true
+  clean-trunk: true
+  communication_policy: true
+  coverage: false
+  domain_modeling: true
+  outline: true
+  readme: false
+overrides: []
+visual-approval: optional
