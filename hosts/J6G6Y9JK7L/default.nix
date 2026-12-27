@@ -110,7 +110,7 @@
     onActivation = {
       cleanup = "zap";
       autoUpdate = false;
-      upgrade = true;
+      upgrade = false;
     };
     brews = [ "score-compose" ];
     casks = [

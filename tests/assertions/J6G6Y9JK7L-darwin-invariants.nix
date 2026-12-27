@@ -10,6 +10,12 @@
       message = "J6G6Y9JK7L: homebrew.onActivation.cleanup must be \"zap\", got ${config.homebrew.onActivation.cleanup}";
     }
     {
+      # An upgrade replaces the app bundle, which the device's sudo policy can
+      # block halfway, leaving the app empty and the activation aborted.
+      assertion = !config.homebrew.onActivation.upgrade;
+      message = "J6G6Y9JK7L: homebrew.onActivation.upgrade must be false, so an activation never replaces installed apps";
+    }
+    {
       # A program on the device may rewrite a file the home profile renders.
       # Without a displacement command Home Manager refuses the foreign file and
       # aborts the activation; see the change `managed-file-displacement`.
