@@ -117,7 +117,6 @@
           if test -r ${secretPath}
               if set -l ai_hub_key (string collect < ${secretPath})
                   set -gx AI_HUB_API_KEY "$ai_hub_key"
-                  set -gx AIHUB_API_KEY "$ai_hub_key"
               end
           end
         '';
