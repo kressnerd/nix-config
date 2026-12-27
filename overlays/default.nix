@@ -15,13 +15,6 @@ final: prev:
     doCheck = false;
   });
 
-  # Does not compile against LLVM 23: NixOS/nixpkgs#606829
-  nixd =
-    if prev.stdenv.hostPlatform.isDarwin then
-      prev.nixd.override { llvmPackages = final.llvmPackages_21; }
-    else
-      prev.nixd;
-
   # macOS 27.3 permission model needs >= 0.22.2: nikitabobko/AeroSpace#2403
   aerospace =
     if prev.lib.versionOlder prev.aerospace.version "0.23.0-Beta" then
