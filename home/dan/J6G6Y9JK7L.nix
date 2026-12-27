@@ -58,6 +58,7 @@
       "git/client002/folder" = { };
       "context7/api-key" = { };
       "kagi/api-key" = { };
+      "ai-hub/api-key".mode = "0400";
       "github/access-token" = { };
     };
 
@@ -91,10 +92,6 @@
   # Disable App Management TCC check — JAMF MDM resets this permission on every check-in
   targets.darwin.copyApps.enableChecks = false;
 
-  # Use Homebrew Cask kitty for GUI app
-  # programs.kitty.enable remains true — HM still generates ~/.config/kitty/kitty.conf
-  programs.kitty.package = pkgs.emptyDirectory;
-
   home = {
     username = "daniel.kressner";
     homeDirectory = "/Users/daniel.kressner";
@@ -106,15 +103,35 @@
     packages = [ pkgs.rustfmt ];
   };
 
-  # Host-specific shell aliases
-  programs.fish.shellAliases = {
-    drs = "sudo darwin-rebuild switch --flake ~/dev/PRIVATE/nix-config";
-    # Colmena fleet deployment
-    cs = "colmena apply --on";
-    ct = "colmena apply --goal test --on";
-    cb = "colmena apply --goal boot --on";
-    cda = "colmena apply --goal dry-activate --on";
-    call = "colmena apply";
+  programs = {
+    # Use Homebrew Cask kitty for GUI app
+    # programs.kitty.enable remains true — HM still generates ~/.config/kitty/kitty.conf
+    kitty.package = pkgs.emptyDirectory;
+
+    fish = {
+      shellInit =
+        let
+          secretPath = lib.escapeShellArg config.sops.secrets."ai-hub/api-key".path;
+        in
+        ''
+          if test -r ${secretPath}
+              if set -l ai_hub_key (string collect < ${secretPath})
+                  set -gx AI_HUB_API_KEY "$ai_hub_key"
+                  set -gx AIHUB_API_KEY "$ai_hub_key"
+              end
+          end
+        '';
+
+      shellAliases = {
+        drs = "sudo darwin-rebuild switch --flake ~/dev/PRIVATE/nix-config";
+        # Colmena fleet deployment
+        cs = "colmena apply --on";
+        ct = "colmena apply --goal test --on";
+        cb = "colmena apply --goal boot --on";
+        cda = "colmena apply --goal dry-activate --on";
+        call = "colmena apply";
+      };
+    };
   };
 
   # Fix for sops-nix on macOS: ensure /usr/bin is in PATH for getconf
