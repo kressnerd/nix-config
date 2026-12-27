@@ -11,7 +11,7 @@ let
   # furniture catalog is unreadable. Adwaita resolves the same colour to the
   # view background. The extra JVM flags turn on font antialiasing, which
   # Swing renders without by default under XWayland.
-  sweethome3d = pkgs.sweethome3d.application.overrideAttrs (old: {
+  sweethome3d = pkgs.sweethome3d.overrideAttrs (old: {
     postFixup = (old.postFixup or "") + ''
       substituteInPlace $out/bin/sweethome3d \
         --replace-fail "-Dsun.java2d.opengl=true" \
