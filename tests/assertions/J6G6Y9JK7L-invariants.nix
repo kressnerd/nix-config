@@ -26,6 +26,25 @@
       message = "aerospace: version must be at least 0.22.2 for the macOS 27.3 permission model, got ${config.programs.aerospace.package.version}";
     }
     {
+      assertion = (config.programs.aerospace.settings.config-version or 1) == 2;
+      message = "aerospace: config-version must be 2";
+    }
+    {
+      assertion =
+        let
+          settings = config.programs.aerospace.settings;
+          workspaces = lib.concatMap (
+            command:
+            let
+              match = builtins.match "(move-node-to-)?workspace ([^-].*)" command;
+            in
+            lib.optional (match != null) (builtins.elemAt match 1)
+          ) (builtins.attrValues settings.mode.main.binding);
+        in
+        lib.all (name: builtins.elem name (settings.persistent-workspaces or [ ])) workspaces;
+      message = "aerospace: every workspace named in a binding must be in persistent-workspaces";
+    }
+    {
       assertion =
         let
           settings = config.programs.aerospace.settings;

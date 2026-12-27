@@ -6,6 +6,19 @@ _: {
       keepAlive = true;
     };
     settings = {
+      config-version = 2;
+      persistent-workspaces = [
+        "1-WWW"
+        "2-TTY"
+        "3-IDE"
+        "4-MSG"
+        "5-MAIL"
+        "6-AGNT"
+        "7"
+        "8"
+        "9"
+        "0"
+      ];
       default-root-container-layout = "tiles";
       default-root-container-orientation = "auto";
       key-mapping.preset = "qwerty";
