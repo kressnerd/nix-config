@@ -72,23 +72,21 @@
         fi
       '';
 
-      # Homebrew upgrades are manual, so the activation ends by listing them
       postActivation.text = lib.mkAfter ''
-        outdated="$(sudo --user=${config.system.primaryUser} --set-home env HOMEBREW_NO_AUTO_UPDATE=1 /opt/homebrew/bin/brew outdated --verbose || true)"
-        if [ -n "$outdated" ]; then
-          printf '\nOutdated Homebrew packages:\n%s\nUpgrade with: brew upgrade <name>\n' "$outdated" >&2
-        fi
-      '';
-
-      # `sudo darwin-rebuild switch` fetches the private input with root's
-      # client; nix-darwin does not manage /etc/nix/nix.conf here, so root's
-      # user configuration names the same rendered fragment the owner's
-      # configuration includes. No secret material is written here.
-      nixGithubAccessTokens.text = ''
+        # `sudo darwin-rebuild switch` fetches the private input with root's
+        # client; nix-darwin does not manage /etc/nix/nix.conf here, so root's
+        # user configuration names the same rendered fragment the owner's
+        # configuration includes. No secret material is written here.
         mkdir -p /var/root/.config/nix
         printf '%s\n' '!include ${
           config.home-manager.users."daniel.kressner".sops.templates."nix-github-access-tokens".path
         }' > /var/root/.config/nix/nix.conf
+
+        # Homebrew upgrades are manual, so the activation ends by listing them
+        outdated="$(sudo --user=${config.system.primaryUser} --set-home env HOMEBREW_NO_AUTO_UPDATE=1 /opt/homebrew/bin/brew outdated --verbose || true)"
+        if [ -n "$outdated" ]; then
+          printf '\nOutdated Homebrew packages:\n%s\nUpgrade with: brew upgrade <name>\n' "$outdated" >&2
+        fi
       '';
     };
   };

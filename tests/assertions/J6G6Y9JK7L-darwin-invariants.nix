@@ -38,9 +38,9 @@
       # nix-darwin does not manage /etc/nix/nix.conf on this machine, so root's
       # client owns its own user configuration; it must name the same rendered
       # fragment the owner's configuration includes (root reads it by privilege).
-      assertion =
-        config.system.activationScripts ? "nixGithubAccessTokens"
-        && lib.hasInfix "!include ${config.home-manager.users."daniel.kressner".sops.templates."nix-github-access-tokens".path}" config.system.activationScripts.nixGithubAccessTokens.text;
+      # Checked against the generated script: nix-darwin silently drops
+      # activation entries with names it does not know.
+      assertion = lib.hasInfix "!include ${config.home-manager.users."daniel.kressner".sops.templates."nix-github-access-tokens".path}" config.system.activationScripts.script.text;
       message = "J6G6Y9JK7L: an activation script must write root's nix user configuration with the credential include";
     }
   ];
