@@ -16,6 +16,11 @@
       message = "J6G6Y9JK7L: homebrew.onActivation.upgrade must be false, so an activation never replaces installed apps";
     }
     {
+      # With upgrades off, the activation is where the owner learns of them.
+      assertion = lib.hasInfix "brew outdated" config.system.activationScripts.postActivation.text;
+      message = "J6G6Y9JK7L: the activation must list outdated Homebrew packages";
+    }
+    {
       # A program on the device may rewrite a file the home profile renders.
       # Without a displacement command Home Manager refuses the foreign file and
       # aborts the activation; see the change `managed-file-displacement`.

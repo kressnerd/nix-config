@@ -133,7 +133,7 @@ repository.
 |---|---|
 | Hardware | Apple Silicon Mac (`aarch64-darwin`) |
 | Boot / base | Determinate Nix assumed (`nix.enable = false` disables nix-darwin's own Nix management); `system.stateVersion = 7` |
-| System management | `nix-homebrew` with three pinned taps and `mutableTaps = false`; `homebrew.onActivation.cleanup = "zap"`, `autoUpdate = false`, `upgrade = false`; brews `[score-compose]`, casks `[cameracontroller claude claude-code crossover kitty marta]` |
+| System management | `nix-homebrew` with three pinned taps and `mutableTaps = false`; `homebrew.onActivation.cleanup = "zap"`, `autoUpdate = false`, `upgrade = false` (the activation lists outdated packages); brews `[score-compose]`, casks `[cameracontroller claude claude-code crossover kitty marta]` |
 | App linking | `mac-app-util` (system + Home Manager module); `targets.darwin.copyApps.enableChecks = false` because an MDM resets the App Management permission |
 | Desktop | `aerospace` tiling window manager, macOS defaults via `targets.darwin.defaults`, `stylix` One Light |
 | User | `daniel.kressner`; login shell set to fish by an activation script |
