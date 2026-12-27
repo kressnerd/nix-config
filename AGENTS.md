@@ -122,16 +122,17 @@ See CLAUDE.md's "External Search Etiquette" section — applies identically to `
 
 <!-- givn:begin:givn-project -->
 This project uses **givn** for spec-driven development. This block is
-auto-maintained by `givn init` / `givn skills sync` — do not edit it by hand.
+auto-maintained by `givn init` / `givn skills sync`; do not edit it by hand.
+
+"Perfection is achieved, not when there is nothing more to add, but when there is nothing left to take away." Think thoroughly before cutting, take no shortcuts on effort, and keep only the essential.
 
 - Run `givn instructions` as the first action of every session. Do not
-  search, grep, or inspect files to determine what to do next — this command
+  search, grep, or inspect files to determine what to do next; this command
   reports the current project state and the next lifecycle step, including
   `--change <CHANGE>` for active changes. A reported step applies when
   continuing that change; it does not authorize unrelated work or require every
   task to become a Givn change.
-- For new or unclassified work, load `givn-start` to choose answer only, direct
-  work without a Givn change, ideation, or a formal change. For a change whose
+- For new or unclassified work, load `givn-start`. For a change whose
   goal and scope are already clear, run `givn new <change-id>` directly. Honor
   an explicitly requested, applicable path without another routing conversation.
 - For every user-facing question, follow the effective dialog policy from
@@ -149,7 +150,7 @@ auto-maintained by `givn init` / `givn skills sync` — do not edit it by hand.
   agent-selected skill. No generated Givn command files exist.
 - Run `givn status --change <CHANGE>` for a full artifact checklist of an
   active change (includes task progress and pending task descriptions).
-- Tick off each scenario task when its batch is complete — not when the code
+- Tick off each scenario task when its batch is complete, not when the code
   merely compiles. Never batch-check boxes at the end.
 - One atomic `givn commit` per coherent behavior batch, not per scenario. The
   revision message carries the release note as its message subject and names the batch
@@ -163,13 +164,11 @@ auto-maintained by `givn init` / `givn skills sync` — do not edit it by hand.
   force a production diff per scenario. Deduplicate or parameterize genuine
   repetition.
 - The full workflow and available skills are documented in the output of
-  these commands — this block is intentionally just a pointer.
+  these commands; this block is intentionally just a pointer.
 <!-- givn:end:givn-project -->
 
 <!-- givn:begin:communication-policy -->
 ## Communication & Documentation Policy
-
-Presentation, wording, and documentation rules for this project.
 
 ### Tone
 
@@ -177,7 +176,7 @@ Presentation, wording, and documentation rules for this project.
 - **Assume high perception.** Do not simplify, soften, or mirror the reader's tone.
 - **Use blunt phrasing.** Directive, not conversational.
 - **Name the costs.** Replace "ensures reliable workflows" with "commands return non-zero when required artifacts are missing."
-- **Show examples.** What the user sees, what the code does, or what changes on disk. A label is not an example.
+- **Show examples.** What the user sees, what the code does, or what changes on disk.
 
 ### Wording
 
@@ -188,10 +187,11 @@ Presentation, wording, and documentation rules for this project.
 
 ### Documentation
 
-- **Point to artifacts.** Use copy-pasteable commands, inline chains (`propose` -> `implement` -> `verify`), or compact trees; do not describe layouts in prose.
+- **Point to artifacts.** Use copy-pasteable commands, inline chains (`propose` -> `implement` -> `verify`), or compact trees.
 - **Tabulate mappings.** Commands, flags, keybindings, config keys, and state mappings go into tables; never narrate key sequences.
 - **Lead with bold.** Start each bullet with a bold phrase naming the mechanism.
 - **Setup stays runnable.** Quick Start holds commands and a concrete example; validation rules, exit codes, and edge-case flags belong in reference material.
 - **No Gherkin in docs.** Rounding rules, fallback chains, truncation order, and exact error strings belong in spec files and `--help`.
 - **Update on scope.** Change user docs when top-level commands, primary config keys, or core workflows change.
+- **Omit what is unnecessary.** Do not create documentation that can be omitted without losing needed information.
 <!-- givn:end:communication-policy -->
