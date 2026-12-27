@@ -22,6 +22,19 @@ final: prev:
     else
       prev.nixd;
 
+  # macOS 27.3 permission model needs >= 0.22.2: nikitabobko/AeroSpace#2403
+  aerospace =
+    if prev.lib.versionOlder prev.aerospace.version "0.23.0-Beta" then
+      prev.aerospace.overrideAttrs (_old: rec {
+        version = "0.23.0-Beta";
+        src = prev.fetchzip {
+          url = "https://github.com/nikitabobko/AeroSpace/releases/download/v${version}/AeroSpace-v${version}.zip";
+          hash = "sha256-4qrUipy0/Macwv6Pz3ByNPpT2m/kpl2kCj+QzeBvA44=";
+        };
+      })
+    else
+      prev.aerospace;
+
   # Does not compile with clang 23 on Darwin: NixOS/nixpkgs#607201
   gfxstream =
     if prev.stdenv.hostPlatform.isDarwin then

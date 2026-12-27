@@ -22,6 +22,10 @@
       message = "aerospace: programs.aerospace.enable must be true — import features/macos/aerospace.nix";
     }
     {
+      assertion = lib.versionAtLeast config.programs.aerospace.package.version "0.22.2";
+      message = "aerospace: version must be at least 0.22.2 for the macOS 27.3 permission model, got ${config.programs.aerospace.package.version}";
+    }
+    {
       assertion =
         let
           settings = config.programs.aerospace.settings;
