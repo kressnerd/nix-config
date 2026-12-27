@@ -281,19 +281,15 @@ addons:
   readme: false
   coverage: false
   domain_modeling: true
-  dev_principles: true
-  challenge: true
 skills:
   targets: [opencode, agents, claude, omp, maki]
 rules: local-only
+user-interfaces: [none]
 artifacts:
   - id: tasks
     post:
       - { run: "python3 scripts/givn-spec-trace.py", name: "spec traceability" }
-      - verify
   - id: review
     post:
       - { run: "python3 scripts/givn-spec-trace.py", name: "spec traceability" }
-      - verify
-      - verify-e2e
 # ---

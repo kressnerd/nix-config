@@ -8,6 +8,8 @@ Givn 1.1.0 prepared this visual contract migration change after managed upgrade 
 
 - Use-case ID: `migrate-visual-contract`
 
+Behavior change: none
+
 ## Problem / Opportunity
 
 Givn 1.1.0 rejects the legacy visual path. This project must leave it through this normal visual migration change. The prepared scaffold records only the migration metadata, this proposal, and the config lock.
@@ -20,6 +22,10 @@ Givn 1.1.0 rejects the legacy visual path. This project must leave it through th
 4. Complete the normal design, review, approval, and archive flow; archive promotes the approved evidence to canonical screen references.
 
 A `none` or `cli` migration needs no screen references; a plain CLI project keeps its transcript contract.
+
+This project declares `none`, so steps 2 to 4 do not apply. The change also
+removes the obsolete `addons.dev_principles` and `addons.challenge` keys and
+the retired `verify` and `verify-e2e` hook entries.
 
 ## Scope and Task Derivation
 
